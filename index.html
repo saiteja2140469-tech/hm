@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do You Like Me?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .container {
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+        
+        h1 {
+            color: #ff6b6b;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            position: relative;
+        }
+        
+        button {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        #yesBtn {
+            background-color: #4CAF50;
+            color: white;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+        
+        #yesBtn:hover {
+            background-color: #45a049;
+            transform: scale(1.05);
+        }
+        
+        #noBtn {
+            background-color: #f44336;
+            color: white;
+            position: absolute;
+            box-shadow: 0 4px 15px rgba(244, 67, 54, 0.3);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .heart {
+            color: #ff6b6b;
+            font-size: 3rem;
+            margin: 20px 0;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .message {
+            font-size: 1.5rem;
+            color: #555;
+            line-height: 1.6;
+            margin: 20px 0;
+        }
+        
+        .final-message {
+            font-size: 2rem;
+            color: #ff6b6b;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        
+        .floating-hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            font-size: 2rem;
+            color: rgba(255, 107, 107, 0.5);
+            animation: float 5s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="floatingHearts"></div>
+    
+    <div class="container" id="firstMessage">
+        <h1>Hey, do you like me? 💕</h1>
+        <div class="buttons">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+    
+    <div class="container hidden" id="secondMessage">
+        <h1>So do you love me? ❤️</h1>
+        <div class="buttons">
+            <button id="yesBtn2">Yes</button>
+            <button id="noBtn2">No</button>
+        </div>
+    </div>
+    
+    <div class="container hidden" id="finalMessage">
+        <div class="heart">❤️</div>
+        <h1>Love u too praluuu! 💖</h1>
+        <p class="message">You've made me the happiest person in the world!</p>
+        <div class="final-message">Forever yours! 💕</div>
+    </div>
+
+    <script>
+        // Get DOM elements
+        const firstMessage = document.getElementById('firstMessage');
+        const secondMessage = document.getElementById('secondMessage');
+        const finalMessage = document.getElementById('finalMessage');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn2 = document.getElementById('yesBtn2');
+        const noBtn2 = document.getElementById('noBtn2');
+        const floatingHearts = document.getElementById('floatingHearts');
+        
+        // Create floating hearts
+        function createFloatingHearts() {
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('floating-heart');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                floatingHearts.appendChild(heart);
+            }
+        }
+        
+        // Make the "No" button run away
+        function makeButtonRunAway(button) {
+            button.addEventListener('mouseover', function() {
+                const container = document.querySelector('.container');
+                const containerRect = container.getBoundingClientRect();
+                
+                // Calculate random position within the container
+                const maxX = containerRect.width - button.offsetWidth - 20;
+                const maxY = containerRect.height - button.offsetHeight - 20;
+                
+                const randomX = Math.floor(Math.random() * maxX);
+                const randomY = Math.floor(Math.random() * maxY);
+                
+                button.style.position = 'absolute';
+                button.style.left = randomX + 'px';
+                button.style.top = randomY + 'px';
+            });
+            
+            // Also run away on click attempt
+            button.addEventListener('click', function() {
+                makeButtonRunAway(button); // Run away again if somehow clicked
+            });
+        }
+        
+        // Initialize
+        createFloatingHearts();
+        makeButtonRunAway(noBtn);
+        makeButtonRunAway(noBtn2);
+        
+        // Button event handlers
+        yesBtn.addEventListener('click', function() {
+            firstMessage.classList.add('hidden');
+            secondMessage.classList.remove('hidden');
+        });
+        
+        yesBtn2.addEventListener('click', function() {
+            secondMessage.classList.add('hidden');
+            finalMessage.classList.remove('hidden');
+            
+            // Create more hearts for the final message
+            for (let i = 0; i < 10; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('floating-heart');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                floatingHearts.appendChild(heart);
+            }
+        });
+    </script>
+</body>
+</html>
